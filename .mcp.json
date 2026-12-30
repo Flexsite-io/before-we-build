@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "before-we-build": { "type": "http", "url": "https://beforewebuild.ai/mcp" }
+  }
+}

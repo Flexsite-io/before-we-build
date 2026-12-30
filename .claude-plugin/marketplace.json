@@ -1,0 +1,8 @@
+{
+  "name": "before-we-build",
+  "owner": { "name": "FlexSite", "email": "contact@flexsite.io" },
+  "metadata": { "description": "See what already exists before you build it." },
+  "plugins": [
+    { "name": "before-we-build", "source": "./", "description": "See which platforms already do what you are about to build, and what happened when they were tested." }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "before-we-build",
+  "displayName": "Before We Build",
+  "version": "1.0.0",
+  "description": "Before you spend months building a website, shop or app, see which platforms already do it, what happened when they were tested, and whether to use, extend or build.",
+  "author": { "name": "FlexSite", "email": "contact@flexsite.io", "url": "https://beforewebuild.ai" },
+  "homepage": "https://beforewebuild.ai",
+  "license": "MIT",
+  "keywords": ["build or buy", "open source", "cms", "online store", "forum", "booking", "compare platforms"],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://beforewebuild.ai/connect",
+  "supportUrl": "https://beforewebuild.ai/about",
+  "privacyPolicyUrl": "https://beforewebuild.ai/privacy",
+  "termsOfServiceUrl": "https://beforewebuild.ai/terms"
+}

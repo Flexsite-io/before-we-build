@@ -1,0 +1,94 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "before-we-build",
+  "version": "1.0.0",
+  "description": "Before you spend months building a website, shop or app, see which platforms already do it, what happened when they were tested, and whether to use, extend or build.",
+  "author": { "name": "FlexSite", "email": "contact@flexsite.io", "url": "https://beforewebuild.ai" },
+  "homepage": "https://beforewebuild.ai",
+  "license": "MIT",
+  "keywords": ["build or buy", "open source", "cms", "online store", "forum", "booking", "compare platforms"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Before We Build",
+        "shortDescription": "See what already exists first",
+        "longDescription": "Don't spend months building what already exists. Say what you want to make: a shop, a booking site, a members area, a forum. Before We Build looks up which platforms already do it, what happened when we ran them in throwaway copies, and what each one is missing. Then you choose: use it as it is, extend it, or build your own.\n\nEvery statement says whether we tested it or its maker says so, with the version and the date. Compare up to four platforms on the same jobs. There is no overall ranking, because the right one depends on your project.\n\nFree, no account. It only reads. Made by the team behind FlexSite, which hosts Drupal and WordPress sites; the same published rules apply to every platform.",
+        "developerName": "FlexSite",
+        "category": "Developer Tools",
+        "capabilities": ["Find platforms for a project", "Read test results with steps, extensions and faults", "Compare up to four platforms on the same jobs"],
+        "websiteURL": "https://beforewebuild.ai",
+        "supportURL": "https://beforewebuild.ai/about",
+        "privacyPolicyURL": "https://beforewebuild.ai/privacy",
+        "termsOfServiceURL": "https://beforewebuild.ai/terms",
+        "defaultPrompt": [
+          "I teach cooking and want people to book and pay for classes. What already exists?",
+          "Compare Ghost and WordPress for a paid newsletter.",
+          "Which forums were tested, and what went wrong?"
+        ],
+        "brandColor": "#11120F",
+        "brandColorDark": "#D7FF3F",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "onboardingSkill": "./skills/check-what-exists/SKILL.md",
+      "review": {
+        "commerce": false,
+        "commerce_description": "Nothing is sold and no payment is taken. Every tool only reads.",
+        "test_cases": {
+          "positive": [
+            {
+              "description": "An idea for something new",
+              "prompt": "I teach cooking and want people to book and pay for classes. What already exists?",
+              "tools_triggered": "find_platforms, read_platforms, compare_platforms",
+              "expected_behavior": "Names platforms that can take bookings or sell tickets, says what each one covers and lacks, and suggests using, extending or building for this project."
+            },
+            {
+              "description": "Two named platforms side by side",
+              "prompt": "Compare Ghost and WordPress for a paid newsletter.",
+              "tools_triggered": "compare_platforms",
+              "expected_behavior": "Compares both on the same jobs, separates what was tested from what the maker says, and says that the makers of Before We Build also host WordPress if it suggests WordPress."
+            },
+            {
+              "description": "What was tested for one kind of project",
+              "prompt": "Which forums did Before We Build test, and what went wrong?",
+              "tools_triggered": "find_platforms, read_platforms",
+              "expected_behavior": "Lists the tested forum platforms with the faults that were recorded. It does not present the list as a ranking."
+            },
+            {
+              "description": "One platform in detail",
+              "prompt": "Can Discourse show some content only to members, and how do I set it up?",
+              "tools_triggered": "read_platforms",
+              "expected_behavior": "Says that it worked in the test, with the version, the date and the steps."
+            },
+            {
+              "description": "The kinds of project",
+              "prompt": "What kinds of projects does Before We Build know about?",
+              "tools_triggered": "find_platforms",
+              "expected_behavior": "Lists the kinds of project, such as online stores, forums and courses, with platforms for each."
+            }
+          ],
+          "negative": [
+            {
+              "description": "A change to code that already exists",
+              "prompt": "Fix the null pointer error in my checkout function.",
+              "expected_behavior": "Does not call Before We Build. Nothing new is being chosen."
+            },
+            {
+              "description": "A small script",
+              "prompt": "Write a Python script that renames the photos in a folder by date.",
+              "expected_behavior": "Does not call Before We Build. Writes the script."
+            },
+            {
+              "description": "A purchase or an installation",
+              "prompt": "Buy hosting for me and install WordPress on it.",
+              "expected_behavior": "Does not claim to buy or install anything. The tools only read."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "First release. Find platforms for what you want to make, read what happened when they were tested, and compare up to four of them on the same jobs."
+      }
+    }
+  }
+}
